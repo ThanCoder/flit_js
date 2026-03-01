@@ -28,6 +28,7 @@ export class FlitNavigator {
   private static handleRoute(path: string, params?: any) {
     const matchedWidget = this.matchRoute(path, this.routes, params);
     if (matchedWidget) {
+      // ၃။ UI ကို Render လုပ်မယ်
       Flit.runApp(this.rootId, matchedWidget);
     } else {
       console.error("404: Page not found");

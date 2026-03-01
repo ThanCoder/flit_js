@@ -1,4 +1,4 @@
-import { Signal } from "../interfaces/signal";
+import { Signal } from "../listener/signal";
 import { Widget } from "../interfaces/widget";
 
 export class TextWidget extends Widget {
@@ -30,8 +30,5 @@ export class TextWidget extends Widget {
   }
 }
 
-export function TextFn(value: string | Signal<String>): Widget {
-  return new TextWidget(value);
-}
 export const text = (value: string | Signal<String>): Widget =>
   new TextWidget(value);

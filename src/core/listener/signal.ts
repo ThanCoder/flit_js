@@ -19,8 +19,16 @@ export class Signal<T> {
   }
 
   // UI widget ကနေ ဒီ signal ကို နားထောင်ဖို့
-  subscribe(callback: () => void) {
+  // Subscribe လုပ်တဲ့အခါ Unsubscribe function ကို တစ်ခါတည်း ပြန်ပေးမယ်
+  subscribe(callback: () => void): () => void {
     this.subscribers.add(callback);
+    // console.log("Subscribed. Total:", this.subscribers.size);
+
+    return () => {
+      this.subscribers.delete(callback);
+      // console.log("Unsubscribe status:", isDeleted); // false ဖြစ်နေရင် ဖျက်လို့မရတာ
+      // console.log("Remaining subscribers:", this.subscribers.size);
+    };
   }
 
   private notify() {

@@ -1,5 +1,5 @@
-import { Observer } from "../interfaces/observer";
-import { signal } from "../interfaces/signal";
+import { Observer } from "../listener/observer";
+import { signal } from "../listener/signal";
 import { Widget } from "../interfaces/widget";
 
 export interface FlitAsyncBuilderProps<T> {
