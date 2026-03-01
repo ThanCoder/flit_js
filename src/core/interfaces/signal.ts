@@ -1,0 +1,32 @@
+// core/signal.ts
+export class Signal<T> {
+  private _value: T;
+  private subscribers: Set<() => void> = new Set();
+
+  constructor(value: T) {
+    this._value = value;
+  }
+
+  get value(): T {
+    return this._value;
+  }
+
+  set value(newValue: T) {
+    if (this._value !== newValue) {
+      this._value = newValue;
+      this.notify(); // တန်ဖိုးပြောင်းတာနဲ့ အကုန်လုံးကို အကြောင်းကြားမယ်
+    }
+  }
+
+  // UI widget ကနေ ဒီ signal ကို နားထောင်ဖို့
+  subscribe(callback: () => void) {
+    this.subscribers.add(callback);
+  }
+
+  private notify() {
+    this.subscribers.forEach((callback) => callback());
+  }
+}
+
+// သုံးရလွယ်အောင် helper function လေး လုပ်ထားမယ်
+export const signal = <T>(initialValue: T) => new Signal(initialValue);
